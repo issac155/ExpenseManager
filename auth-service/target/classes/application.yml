@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  threads:
+    virtual:
+      enabled: false
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_db
+    username: root
+    password: admin
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: "expense-manager-local-development-secret-key-2026-123456789"
+
+  access-minutes: 30
+  refresh-days: 30
