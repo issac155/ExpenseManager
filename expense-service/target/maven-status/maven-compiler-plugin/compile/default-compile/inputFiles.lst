@@ -1,3 +1,5 @@
+D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\common\ApiException.java
+D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\common\FieldException.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\entity\Category.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\entity\Kind.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\ExpenseServiceApplication.java
@@ -5,4 +7,6 @@ D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\e
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\security\JwtFilter.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\security\JwtVerifier.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\service\CategoryService.java
+D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\web\CategoryController.java
+D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\web\Dtos.java
 D:\Issac\Spring Boot\expense-manager-rebuild\expense-service\src\main\java\com\expensemanager\expense\web\TestController.java

@@ -4,9 +4,12 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.expensemanager.expense.common.FieldException;
 import com.expensemanager.expense.entity.Category;
 import com.expensemanager.expense.entity.Kind;
 import com.expensemanager.expense.repository.CategoryRepository;
+import com.expensemanager.expense.web.Dtos.CategoryRequest;
+import com.expensemanager.expense.web.Dtos.CategoryResponse;
 
 @Service
 public class CategoryService {
@@ -38,22 +41,39 @@ public class CategoryService {
         return categoryRepository.findAllByUserIdOrderByNameAsc(userId);
     }
 
-    public Category createCategory(
-            Long userId,
-            String name,
-            Kind kind,
-            String icon
+    public static String iconOrDefault(String icon) {
+        return icon == null || icon.isBlank()
+                ? "label" : icon.trim();
+    }
+
+    static CategoryResponse toResponse(Category c) {
+        return new CategoryResponse(c.getId(), c.getName(), c.getKind().json(), c.getIcon());
+    }
+
+    public CategoryResponse createCategory(
+            Long userId, CategoryRequest r
     ) {
-        boolean exists = categoryRepository
-                .existsByUserIdAndNameIgnoreCaseAndKind(userId, name, kind);
+        System.out.println("Received name: " + r.name());
 
-        if (exists) {
-            throw new RuntimeException("Category already exists");
+        String name = r.name().trim();
+        Kind kind = parseKind(r.kind());
 
+        if (categoryRepository.existsByUserIdAndNameIgnoreCaseAndKind(userId, name, kind)) {
+            throw new FieldException("name", "You already have this category.");
         }
-        Category category = new Category(userId, name, kind, icon);
-        return categoryRepository.save(category);
 
+        return toResponse(categoryRepository.save(
+                new Category(userId, name, kind, iconOrDefault(r.icon()))
+        ));
+
+    }
+
+    public static Kind parseKind(String kind) {
+        try {
+            return Kind.parse(kind);
+        } catch (IllegalArgumentException e) {
+            throw new FieldException("kind", "Kind must be expense or income.");
+        }
     }
 
 }
