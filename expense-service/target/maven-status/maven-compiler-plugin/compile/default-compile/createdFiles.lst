@@ -1,13 +1,10 @@
-com\expensemanager\expense\service\CategoryService.class
 com\expensemanager\expense\web\Dtos$CategoryRequest.class
 com\expensemanager\expense\web\Dtos$CategoryResponse.class
 com\expensemanager\expense\entity\Kind.class
-com\expensemanager\expense\service\CategoryService$Seed.class
-com\expensemanager\expense\web\CategoryController.class
 com\expensemanager\expense\web\Dtos.class
 com\expensemanager\expense\common\ApiException.class
+com\expensemanager\expense\common\ApiExceptionHandler.class
 com\expensemanager\expense\security\JwtFilter.class
-com\expensemanager\expense\web\TestController.class
 com\expensemanager\expense\ExpenseServiceApplication.class
 com\expensemanager\expense\common\FieldException.class
 com\expensemanager\expense\repository\CategoryRepository.class

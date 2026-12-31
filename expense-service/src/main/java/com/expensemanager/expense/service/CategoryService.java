@@ -2,6 +2,9 @@ package com.expensemanager.expense.service;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.expensemanager.expense.common.FieldException;
@@ -11,8 +14,12 @@ import com.expensemanager.expense.repository.CategoryRepository;
 import com.expensemanager.expense.web.Dtos.CategoryRequest;
 import com.expensemanager.expense.web.Dtos.CategoryResponse;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class CategoryService {
+
+    private static final Logger log = LoggerFactory.getLogger(CategoryService.class);
 
     public record Seed(String name, Kind kind, String icon) {
 
@@ -38,7 +45,16 @@ public class CategoryService {
     }
 
     public List<Category> getAllCategories(Long userId) {
+        seedIfEmpty(userId);
         return categoryRepository.findAllByUserIdOrderByNameAsc(userId);
+    }
+
+    public List<CategoryResponse> getAllCategories(Long userId, String kind) {
+        seedIfEmpty(userId);
+        List<Category> found = (kind == null || kind.isBlank())
+                ? categoryRepository.findByUserIdOrderByNameAsc(userId)
+                : categoryRepository.findByUserIdAndKindOrderByNameAsc(userId, parseKind(kind));
+        return found.stream().map(CategoryService::toResponse).toList();
     }
 
     public static String iconOrDefault(String icon) {
@@ -50,6 +66,23 @@ public class CategoryService {
         return new CategoryResponse(c.getId(), c.getName(), c.getKind().json(), c.getIcon());
     }
 
+    private void seedIfEmpty(long userId) {
+        if (categoryRepository.countByUserId(userId) > 0) {
+            return;
+        }
+        try {
+            categoryRepository.saveAll(DEFAULTS.stream()
+                    .map(s -> new Category(userId, s.name(), s.kind(), s.icon()))
+                    .toList());
+        } catch (DataIntegrityViolationException e) {
+            if (categoryRepository.findAllByUserIdOrderByNameAsc(userId).isEmpty()) {
+                throw e;
+            }
+            log.warn("Default categories were seeded concurrently for user {}", userId);
+        }
+    }
+
+    @Transactional
     public CategoryResponse createCategory(
             Long userId, CategoryRequest r
     ) {
