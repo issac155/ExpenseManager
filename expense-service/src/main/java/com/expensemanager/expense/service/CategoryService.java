@@ -44,11 +44,6 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
-    public List<Category> getAllCategories(Long userId) {
-        seedIfEmpty(userId);
-        return categoryRepository.findAllByUserIdOrderByNameAsc(userId);
-    }
-
     public List<CategoryResponse> getAllCategories(Long userId, String kind) {
         seedIfEmpty(userId);
         List<Category> found = (kind == null || kind.isBlank())
